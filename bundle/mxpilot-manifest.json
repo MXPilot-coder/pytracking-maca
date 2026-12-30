@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "run_id": "c550-pytracking-20261228",
+  "source": {
+    "repository_url": "https://github.com/visionml/pytracking",
+    "commit": "7eb9e74bd3d40e29dbcec444902237da13de247b",
+    "license": "GPL-3.0"
+  },
+  "evidence": {
+    "execution": "local_on_c550",
+    "status": "measured",
+    "outcome": "bounded_local_pass",
+    "review": "repeat-local",
+    "formal_e2": false,
+    "performance_claim": false
+  },
+  "files": [
+    {
+      "path": "candidate.diff",
+      "kind": "source_diff",
+      "sha256": "b23c7068ce9639aa3364897b5f18f78ee3478eb52329c9da2796a5171663f4e5",
+      "size_bytes": 4475
+    },
+    {
+      "path": "environment.json",
+      "kind": "environment",
+      "sha256": "52b10e886020cd512841c151585c5250c561f78ae629f5ac2c5af94615a2de68",
+      "size_bytes": 1957
+    },
+    {
+      "path": "evaluate.py",
+      "kind": "source_code",
+      "sha256": "3ea1c0fc782939639c1fe82814b3be5a7ad4ceca48ead8fbb0ee96954d1b3c65",
+      "size_bytes": 7558
+    },
+    {
+      "path": "EVALUATION.md",
+      "kind": "documentation",
+      "sha256": "bddcffb572bb896abc92dcb82d7050e0f95dabe1d764a65a9a35100074a5053c",
+      "size_bytes": 2093
+    },
+    {
+      "path": "EVALUATION.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "f3e7f5494b1f10304efa295de8b0656a1db82bf6bc4d7e1eea9ab137d58bc65f",
+      "size_bytes": 2056
+    },
+    {
+      "path": "LICENSE",
+      "kind": "license",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "size_bytes": 35149
+    },
+    {
+      "path": "README.md",
+      "kind": "documentation",
+      "sha256": "33cf0f182212aeb2b9cc7124e0d52ccccf64cfe5cd736e1ed3fbd674efcbb9cc",
+      "size_bytes": 2644
+    },
+    {
+      "path": "README.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "81a5391d05aa7c7483b6a8af12b73a745f7dc6de42c04ced3ac85a5683664bd1",
+      "size_bytes": 2590
+    },
+    {
+      "path": "records/baseline.json",
+      "kind": "correctness_report",
+      "sha256": "343872a31cc14ada5d7c4e3ddc3878325f2779b2092b33389480f8c190e0e299",
+      "size_bytes": 320
+    },
+    {
+      "path": "records/evidence.json",
+      "kind": "correctness_report",
+      "sha256": "6a5fdcda45da3eefd4636fcc1c0b774d61bedbc8281e8137e2a07a0492b360ed",
+      "size_bytes": 664
+    },
+    {
+      "path": "records/repeat.json",
+      "kind": "correctness_report",
+      "sha256": "d0fc2523b77da552f2f79a935c290d2472584dd5c852ccfab09a4d15d90dc13f",
+      "size_bytes": 662
+    },
+    {
+      "path": "requirements.txt",
+      "kind": "environment",
+      "sha256": "0c4a18c9a4f544cd80e2c505eb2beb6aa64e9b48a6a3e39fad44ab10d1348b76",
+      "size_bytes": 745
+    },
+    {
+      "path": "results.json",
+      "kind": "correctness_report",
+      "sha256": "fe473eb52df3630ec01ac77f428eb607d7e656fa17d2a8e29e07b8bde86c059a",
+      "size_bytes": 1142
+    },
+    {
+      "path": "test-suite.json",
+      "kind": "manifest",
+      "sha256": "1f307b582464a2e80c53f1e60a75a120eb7c3fae26959f252cd643d4b2acde79",
+      "size_bytes": 2302
+    },
+    {
+      "path": "tests/case.py",
+      "kind": "source_code",
+      "sha256": "193f2622491852dc3acae3d67b8cde4de6da280da68ae091fb785912cc4664fe",
+      "size_bytes": 11745
+    },
+    {
+      "path": "tests/probe.py",
+      "kind": "source_code",
+      "sha256": "6c8e62c93c2dd6fcb3f7e920f4a2354e4b690f4b07102310dbb389f7dc63889d",
+      "size_bytes": 1803
+    }
+  ],
+  "manifest_sha256": "336f1732b2effef906d5f80ee23c60a8e6cc32074812ea182e88352d4d39952a"
+}

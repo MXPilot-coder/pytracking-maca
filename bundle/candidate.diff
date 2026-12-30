@@ -1,0 +1,88 @@
+--- a/ltr/models/bbreg/atom_iou_net.py
++++ b/ltr/models/bbreg/atom_iou_net.py
+@@ -1,7 +1,63 @@
+ import torch.nn as nn
+ import torch
+ from ltr.models.layers.blocks import LinearBlock
+-from ltr.external.PreciseRoIPooling.pytorch.prroi_pool import PrRoIPool2D
++try:
++    from ltr.external.PreciseRoIPooling.pytorch.prroi_pool import PrRoIPool2D
++except ModuleNotFoundError as exc:
++    if exc.name not in ('ltr.external',
++                        'ltr.external.PreciseRoIPooling',
++                        'ltr.external.PreciseRoIPooling.pytorch',
++                        'ltr.external.PreciseRoIPooling.pytorch.prroi_pool'):
++        raise
++
++    class PrRoIPool2D(nn.Module):
++        """Exact integration of the zero-extended bilinear feature field on C550."""
++
++        def __init__(self, pooled_height, pooled_width, spatial_scale):
++            super().__init__()
++            self.pooled_height = pooled_height
++            self.pooled_width = pooled_width
++            self.spatial_scale = spatial_scale
++
++        @staticmethod
++        def _basis_weights(lo, hi, bins, extent):
++            # Each pixel contributes a unit tent centered at its integer coordinate.
++            # Its centered primitive is t - t*abs(t)/2 for t in [-1, 1]
++            # and is constant outside that interval.
++            width = ((hi - lo) / bins).reshape(-1, 1, 1)
++            valid = width > 0
++            offsets = torch.arange(bins + 1, device=lo.device, dtype=lo.dtype)
++            centers = torch.arange(extent, device=lo.device, dtype=lo.dtype)
++            edges = lo.reshape(-1, 1, 1) + width * offsets.reshape(1, -1, 1)
++            t = (edges - centers).clamp(-1, 1)
++            primitive = t * (1 - 0.5 * t.abs())
++            integral = primitive[:, 1:, :] - primitive[:, :-1, :]
++            # Normalize by the full bin width, including any out-of-map area.
++            denominator = torch.where(valid, width, torch.ones_like(width))
++            return torch.where(valid, integral / denominator, 0.0)
++
++        def forward(self, features, rois):
++            if not features.is_cuda or 'C550' not in torch.cuda.get_device_name(features.device).upper():
++                raise RuntimeError('Without native PreciseRoIPooling this backend requires C550')
++            if rois.device != features.device:
++                raise ValueError('Features and RoIs must be on the same device')
++            if features.ndim != 4 or rois.ndim != 2 or rois.shape[1] != 5:
++                raise ValueError('Expected NCHW features and [K, 5] RoIs')
++
++            dtype = torch.promote_types(features.dtype, rois.dtype)
++            if dtype in (torch.float16, torch.bfloat16):
++                dtype = torch.float32
++            coords = rois[:, 1:].to(dtype=dtype) * self.spatial_scale
++            x0, y0, x1, y1 = coords.unbind(dim=1)
++            wx = self._basis_weights(x0, x1, self.pooled_width, features.shape[3])
++            wy = self._basis_weights(y0, y1, self.pooled_height, features.shape[2])
++
++            # Integrate the separable bilinear basis along each spatial axis.
++            # Only the discrete image index is excluded from coordinate gradients.
++            samples = features.index_select(0, rois[:, 0].long()).to(dtype=dtype)
++            rows = torch.einsum('nchw,nkw->nchk', samples, wx)
++            pooled = torch.einsum('njh,nchk->ncjk', wy, rows)
++            return pooled.to(dtype=features.dtype).contiguous()
+ 
+ 
+ def conv(in_planes, out_planes, kernel_size=3, stride=1, padding=1, dilation=1):
+--- a/pytracking/__init__.py
++++ b/pytracking/__init__.py
+@@ -4,5 +4,16 @@
+ import pytracking.libs.fourier as fourier
+ import pytracking.libs.dcf as dcf
+ import pytracking.libs.optimization as optimization
+-from pytracking.run_tracker import run_tracker
+-from pytracking.run_webcam import run_webcam
++
++
++def run_tracker(tracker_name, tracker_param, run_id=None, dataset_name='otb', sequence=None, debug=0, threads=0,
++                visdom_info=None):
++    from pytracking.run_tracker import run_tracker as _run_tracker
++    globals()['run_tracker'] = _run_tracker
++    return _run_tracker(tracker_name, tracker_param, run_id, dataset_name, sequence, debug, threads, visdom_info)
++
++
++def run_webcam(tracker_name, tracker_param, debug=None, visdom_info=None):
++    from pytracking.run_webcam import run_webcam as _run_webcam
++    globals()['run_webcam'] = _run_webcam
++    return _run_webcam(tracker_name, tracker_param, debug, visdom_info)

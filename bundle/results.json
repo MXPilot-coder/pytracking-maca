@@ -1,0 +1,46 @@
+{
+  "source": {
+    "repository_url": "https://github.com/visionml/pytracking",
+    "commit": "7eb9e74bd3d40e29dbcec444902237da13de247b",
+    "license": "GPL-3.0"
+  },
+  "project": "PyTracking",
+  "description": "PyTracking · MetaX C550 | ATOM 候选框评分、迭代优化与位置尺度更新。含补丁、可复现输入、离线校验与本机实测记录。限定范围研究版。",
+  "group": "Vision",
+  "tier": "repeat-local",
+  "execution": "local_on_c550",
+  "snapshot": "2026-12-22",
+  "plan_sha256": null,
+  "original_harness_sha256": "6c8e62c93c2dd6fcb3f7e920f4a2354e4b690f4b07102310dbb389f7dc63889d",
+  "official_e2": false,
+  "official_e3": false,
+  "value": 61.25,
+  "dimensions": [
+    3,
+    2,
+    3,
+    2,
+    2
+  ],
+  "score_kind": "registered",
+  "checks": {
+    "baseline": {
+      "passed": true,
+      "rc": 1,
+      "elements": 0,
+      "max_abs": null
+    },
+    "evidence": {
+      "passed": true,
+      "rc": 0,
+      "elements": 480,
+      "max_abs": 5.438423045234231e-09
+    },
+    "repeat": {
+      "passed": true,
+      "rc": 0,
+      "elements": 480,
+      "max_abs": 4.340783732459386e-09
+    }
+  }
+}

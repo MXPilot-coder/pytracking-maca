@@ -1,0 +1,51 @@
+{
+  "device": "MetaX C550, 50%, 32000 MiB",
+  "torch": "2.10.0+metax3.10.2.6",
+  "maca": "3.10.2.6",
+  "python": "3.12",
+  "image_digest": null,
+  "observed_packages": {},
+  "extra_wheels": {
+    "contourpy": {
+      "wheel": "contourpy-1.3.3-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "4d00e655fcef08aba35ec9610536bfe90267d7ab5ba944f7032549c55a146da1"
+    },
+    "cycler": {
+      "wheel": "cycler-0.12.1-py3-none-any.whl",
+      "sha256": "85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30"
+    },
+    "fonttools": {
+      "wheel": "fonttools-4.69.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "b5d90b9fac1989a85661c3e4b2a9d482f98b62b7fdc817178f117a26e7329118"
+    },
+    "kiwisolver": {
+      "wheel": "kiwisolver-1.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "34633ecf50d16187ab8e5528b7a2530f2feb4e23f300db4672538b51cfc5cd38"
+    },
+    "matplotlib": {
+      "wheel": "matplotlib-3.11.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "df4f7784aca81a94f254c0a2767d592ee25f407e488f5fa7203e51093fb6ca27"
+    },
+    "opencv-python-headless": {
+      "wheel": "opencv_python_headless-4.11.0.86-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "0e0a27c19dd1f40ddff94976cfe43066fbbe9dfbb2ec1907d66c19caef42a57b"
+    },
+    "pyparsing": {
+      "wheel": "pyparsing-3.3.4-py3-none-any.whl",
+      "sha256": "908d480b884e4c8418067f47abf4c4a90ac920b2b4e9436d6ca18080337b2dac"
+    }
+  },
+  "base_inventory_at_packaging": {
+    "torch": "2.10.0+metax3.10.2.6",
+    "torchvision": "0.25.0+metax3.10.2.6torch2.10",
+    "transformers": "5.24.1",
+    "numpy": "1.26.4",
+    "scipy": "1.16.0",
+    "pillow": "11.2.1",
+    "triton": "3.6.0+metax3.10.2.6torch2.10",
+    "einops": "0.8.1",
+    "flashinfer": "0.2.6+metax3.10.2.6torch2.10",
+    "safetensors": "0.8.0",
+    "packaging": "26.4"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "project": "pytracking",
+  "source": {
+    "repository_url": "https://github.com/visionml/pytracking",
+    "commit": "7eb9e74bd3d40e29dbcec444902237da13de247b",
+    "license": "GPL-3.0"
+  },
+  "archive_sha256": "53d86327a179dd84b089ddfca76804c7ae2b7d24868c1d1b7aaeed4b4230c4bc",
+  "after": {
+    "stock": {
+      "ltr/models/bbreg/atom_iou_net.py": "78d6fdf125208c6e6b1ff261810dd739b3dad327eb6bfeb43418a4f97f91b766",
+      "pytracking/__init__.py": "5faf4f485976e1f0982cd38269650e4d35af01ff8adac145bc0d98a7f92510bd"
+    },
+    "candidate": {
+      "ltr/models/bbreg/atom_iou_net.py": "d09fa79d9f873208f01c43f6f8fd2f23b67a5c55dbf595c9f768d0a1cd4b09f8",
+      "pytracking/__init__.py": "36deb58cbbc091c37cb6ee29939c51b3896bf6bfbca8b86ae7345c22e4decbca"
+    }
+  },
+  "frames": {},
+  "evaluator": "evaluate.py",
+  "result": "results.json",
+  "command": "python3 -IB evaluate.py --run --archive upstream.tar.gz",
+  "entry": "probe.py",
+  "marker": "MXP_PROBE_OK",
+  "fixtures": [
+    {
+      "type": "seeded_python",
+      "path": "tests/case.py",
+      "sha256": "193f2622491852dc3acae3d67b8cde4de6da280da68ae091fb785912cc4664fe"
+    }
+  ],
+  "cases": [
+    {
+      "id": "baseline",
+      "variant": "stock",
+      "driver": "probe",
+      "seed": 1903,
+      "expected_rc": 1,
+      "required": true,
+      "zh": "核对原版阻塞",
+      "en": "Confirm the original baseline failure",
+      "failure_contains": [
+        "ModuleNotFoundError: No module named 'ltr.external'"
+      ],
+      "reject": [],
+      "require_over": false
+    },
+    {
+      "id": "evidence",
+      "variant": "candidate",
+      "driver": "probe",
+      "seed": 1903,
+      "expected_rc": 0,
+      "required": true,
+      "zh": "核对设备输出、CPU 参考和退出状态",
+      "en": "Check device output, CPU reference and exit status",
+      "failure_contains": [],
+      "reject": [],
+      "require_over": false
+    },
+    {
+      "id": "repeat",
+      "variant": "candidate",
+      "driver": "probe",
+      "seed": 7107,
+      "expected_rc": 0,
+      "required": true,
+      "zh": "核对设备输出、CPU 参考和退出状态",
+      "en": "Check device output, CPU reference and exit status",
+      "failure_contains": [],
+      "reject": [],
+      "require_over": false
+    }
+  ]
+}
